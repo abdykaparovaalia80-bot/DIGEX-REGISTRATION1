@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Mini CRM</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .box {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      width: 320px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+    }
+
+    button {
+      background: black;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2>Регистрация</h2>
+
+  <input id="name" placeholder="Имя">
+  <input id="surname" placeholder="Фамилия">
+  <input id="phone" placeholder="Телефон опекуна">
+  <input id="age" type="number" placeholder="Возраст">
+
+  <select id="course">
+    <option>Графический дизайн</option>
+    <option>Программирование</option>
+    <option>Веб-дизайн</option>
+    <option>UI/UX</option>
+  </select>
+
+  <button onclick="register()">Отправить</button>
+</div>
+
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbzMwxTI9iLIc4Kb7quHuj5YEIcJ15U6to6rIUN8JoxMGzsNVh5WouC31hAye9FFxctT/exec";
+
+function register() {
+  let name = document.getElementById("name").value;
+  let surname = document.getElementById("surname").value;
+  let phone = document.getElementById("phone").value;
+  let age = document.getElementById("age").value;
+  let course = document.getElementById("course").value;
+
+  if (!name || !surname || !phone || !age) {
+    alert("Заполни все поля");
+    return;
+  }
+
+  fetch(API_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "text/plain;charset=utf-8"
+    },
+    body: JSON.stringify({
+      name,
+      surname,
+      phone,
+      course,
+      age
+    })
+  })
+  .then(() => {
+    alert("✅ Отправлено");
+  })
+  .catch(err => {
+    alert("❌ Ошибка");
+    console.error(err);
+  });
+}
+</script>
+
+</body>
+</html>
